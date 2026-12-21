@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "market": "yuanfang-plugin-market",
+  "updated_at": "2026-12-21",
+  "items": [
+    {
+      "id": "official.markdown-stats",
+      "name": "Markdown 统计",
+      "version": "1.0.0",
+      "description": "统计 Markdown 文本字数、行数与标题行数（纯脚本，无外部权限）",
+      "author": "元芳官方",
+      "category": "工具",
+      "tags": [
+        "markdown",
+        "文本"
+      ],
+      "manifest": {
+        "id": "official.markdown-stats",
+        "name": "Markdown 统计",
+        "version": "1.0.0",
+        "description": "统计 Markdown 文本字数、行数与标题行数（纯脚本，无外部权限）",
+        "kind": "plugin",
+        "author": "元芳官方",
+        "permissions": [
+          "tools"
+        ],
+        "script": "ctx.registerTool({ name: 'md.stats', description: '统计 Markdown 文本', parameters: [{name:'text',type:'string'}], execute(args) { const t = String(args.text || ''); const lines = t.split('\\n').length; const chars = t.split(' ').join('').split('\\n').join('').length; const heads = t.split('\\n').filter(function(l){ return l.indexOf('#') === 0; }).length; return { ok: true, output: '字符数: ' + chars + '，行数: ' + lines + '，标题行: ' + heads }; } });"
+      }
+    }
+  ]
+}

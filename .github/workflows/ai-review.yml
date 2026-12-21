@@ -1,0 +1,46 @@
+name: AI Review Submission
+
+on:
+  issues:
+    types: [opened, edited, reopened, labeled]
+  pull_request:
+    types: [opened, synchronize, reopened, edited]
+
+permissions:
+  contents: write
+  issues: write
+  pull-requests: write
+
+jobs:
+  review:
+    if: |
+      github.event_name == 'pull_request' ||
+      contains(github.event.issue.title, '申请') ||
+      contains(join(github.event.issue.labels.*.name, ','), 'submission')
+    runs-on: ubuntu-latest
+    env:
+      MARKET_KIND: plugin
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      AI_REVIEW_API_KEY: ${{ secrets.AI_REVIEW_API_KEY }}
+      AI_REVIEW_BASE_URL: ${{ vars.AI_REVIEW_BASE_URL || 'https://api.openai.com/v1' }}
+      AI_REVIEW_MODEL: ${{ vars.AI_REVIEW_MODEL || 'deepseek-chat' }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Prepare review context
+        run: python3 scripts/prepare_context.py
+      - name: Deterministic safety precheck
+        run: |
+          set +e
+          if [ "${{ github.event_name }}" = "issues" ]; then
+            python3 scripts/validate_submission.py --issue issue_body.md
+          else
+            python3 scripts/validate_submission.py --files
+          fi
+          echo "precheck_exit=$?" >> "$GITHUB_ENV"
+      - name: AI auto review
+        run: python3 scripts/ai_review.py || true
+      - name: Post result and labels
+        run: python3 scripts/post_review.py
