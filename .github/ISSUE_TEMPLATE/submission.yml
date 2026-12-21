@@ -1,26 +1,37 @@
-name: 元芳插件市场收录申请
-description: 通过 Issue 申请把插件收录进元芳插件市场（AI 自动审核）
+name: "元芳插件市场收录申请"
+description: "通过 Issue 申请把插件收录进元芳插件市场（AI 自动审核）"
 title: "[申请] "
 labels: ["submission"]
 body:
   - type: input
     id: name
-    attributes: {label: 名称, placeholder: 例如：Markdown 统计}
-    validations: {required: true}
+    attributes:
+      label: 名称
+      placeholder: "例如：Markdown 统计"
+    validations:
+      required: true
   - type: input
     id: author
-    attributes: {label: 作者/维护者, placeholder: GitHub ID 或团队}
-    validations: {required: true}
+    attributes:
+      label: 作者/维护者
+      placeholder: "GitHub ID 或团队"
+    validations:
+      required: true
   - type: textarea
     id: manifest
     attributes:
       label: 清单 JSON（完整 manifest，含 script/files/views 等）
-      description: 请粘贴一个合法 JSON 代码块；格式参考 README 与 docs/plugin-guide.md
+      description: "请粘贴一个合法 JSON 代码块；格式参考 README 与 docs/plugin-guide.md"
       render: json
-    validations: {required: true}
+    validations:
+      required: true
   - type: input
     id: repo
-    attributes: {label: 源码/主页链接, placeholder: https://github.com/...}
+    attributes:
+      label: 源码/主页链接
+      placeholder: "https://github.com/..."
   - type: textarea
     id: notes
-    attributes: {label: 功能说明与使用方式, description: 请说明真实功能、权限用途、测试方式；纯占位/模板插件将被拒绝}
+    attributes:
+      label: 功能说明与使用方式
+      description: "请说明真实功能、权限用途、测试方式；纯占位/模板提交将被拒绝"
